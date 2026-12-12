@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7FA97A">
+<title>RAMZ · رمز — فحص جوازات السفر</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="RAMZ الرئيسية" data-i18n-aria-label="brand.aria">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14V9a2 2 0 0 1 2-2h5"/><path d="M34 7h5a2 2 0 0 1 2 2v5"/><path d="M41 34v5a2 2 0 0 1-2 2h-5"/><path d="M14 41H9a2 2 0 0 1-2-2v-5"/><rect x="15.5" y="11.5" width="17" height="25" rx="3"/><path d="M20 18h8M20 23h5"/><path d="m25 31.5 2.2 2.2 4.3-4.8"/></svg>
+      </span>
+      <span class="brandtxt"><b>RAMZ</b><small data-i18n="brand.sub">رمز · فحص جوازات السفر</small></span>
+    </a>
+    <nav class="mainnav" aria-label="التنقل" data-i18n-aria-label="nav.aria">
+      <button class="navbtn active" data-page="home">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="nav.home">الرئيسية</span>
+      </button>
+      <button class="navbtn" data-page="scan">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+        <span data-i18n="nav.scan">فحص جواز</span>
+      </button>
+      <button class="navbtn hidden" data-page="result" id="navResult">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        <span data-i18n="nav.report">التقرير</span>
+      </button>
+      <button class="navbtn" data-page="archive">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+        <span data-i18n="nav.archive">الأرشيف</span>
+        <span class="navcount" id="archCount">0</span>
+      </button>
+    </nav>
+    <button class="langbtn" id="langBtn" type="button" aria-label="تغيير اللغة إلى الإنجليزية" data-i18n-aria-label="lang.aria">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
+      <span id="langLabel">English</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= الرئيسية ================= -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="home.eyebrow">RAMZ · رمز</span>
+        <h1 data-i18n-html="home.title">افحص جواز السفر في ثوانٍ،<br>وقارن البيانات المطبوعة بالـ MRZ.</h1>
+        <p data-i18n="home.lead">كشف التلاعب في صفحات الجوازات على جهازك: قراءة سطري الـ MRZ وكل البيانات المطبوعة ومقارنتها حقلًا بحقل، دون رفع الصورة أو حفظها.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-page="scan">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            <span data-i18n="home.scan">بدء فحص جواز</span>
+          </button>
+          <button class="btn ghost" data-page="archive">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+            <span data-i18n="home.archive">فتح الأرشيف</span>
+          </button>
+        </div>
+        <div class="hero-badges">
+          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> <span data-i18n="home.badge1">يعمل على جهازك</span></span>
+          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg> <span data-i18n="home.badge2">قراءة ذكية</span></span>
+          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 17h10v4H7z"/></svg> <span data-i18n="home.badge3">تقرير قابل للطباعة</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <span class="fico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <h3 data-i18n="feat.mrz.t">قراءة الـ MRZ</h3>
+        <p data-i18n="feat.mrz.d">موديل مخصص لخط OCR-B يقرأ السطرين ويصحّح أخطاء القراءة المحتملة.</p>
+      </article>
+      <article class="feature">
+        <span class="fico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5 18c1-2.5 2.6-3.5 4-3.5s3 1 4 3.5"/><path d="M15 9h4M15 13h4"/></svg></span>
+        <h3 data-i18n="feat.viz.t">مقارنة بالمطبوع</h3>
+        <p data-i18n="feat.viz.d">يقرأ كل البيانات الظاهرة في الصفحة — الاسم، الرقم، التواريخ، الجنس، الجنسية، الرقم الشخصي وغيرها — ويقارنها بالـ MRZ.</p>
+      </article>
+      <article class="feature">
+        <span class="fico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 4-6"/></svg></span>
+        <h3 data-i18n="feat.score.t">درجة اشتباه</h3>
+        <p data-i18n="feat.score.d">أكثر من 20 فحصًا وفق ICAO Doc 9303، ودرجة من 100 بأوزان حسب الخطورة.</p>
+      </article>
+      <article class="feature">
+        <span class="fico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+        <h3 data-i18n="feat.arch.t">أرشيف على الجهاز</h3>
+        <p data-i18n="feat.arch.d">احفظ الفحوصات وارجع إلى أي تقرير في أي وقت — دون صور ودون خادم.</p>
+      </article>
+    </div>
+
+
+    <div class="home-grid">
+      <div class="card">
+        <h2 data-i18n="stats.title">القياس على بيانات مولّدة</h2>
+        <p class="muted" data-i18n="stats.desc">قياس آلي على جوازات مولّدة بأرقام تحقق صحيحة، مع أنواع تلاعب مختلفة.</p>
+        <div id="stats"><span data-i18n="stats.loading">جارٍ التحميل…</span></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="acc.title">دقة قراءة الصور</h2>
+        <p class="muted" data-i18n="acc.desc">قياس على صور بخط OCR-B وظروف تصوير واقعية.</p>
+        <table class="clean">
+          <tr><th data-i18n="acc.row1">دقة قراءة الحروف</th><td><b>99.7%</b></td></tr>
+          <tr><th data-i18n="acc.row2">جوازات سليمة لم تُصنَّف «مشبوهة»</th><td><b>29 / 30</b></td></tr>
+          <tr><th data-i18n="acc.row3">جوازات مزوّرة مصوَّرة تم كشفها</th><td><b>48 / 48</b></td></tr>
+        </table>
+        <p class="muted small" data-i18n="acc.note">تُعاد قراءة أي اختلاف قبل احتسابه.</p>
+      </div>
+    </div>
+
+    <div class="home-note">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <span data-i18n="home.note">النتيجة مؤشر اشتباه وليست حكمًا نهائيًا · الصورة لا تُرفع ولا تُحفظ.</span>
+    </div>
+  </section>
+
+  <!-- ================= الفحص ================= -->
+  <section id="page-scan" class="page">
+    <div class="pagehead">
+      <span class="eyebrow" data-i18n="scan.eyebrow">الفحص</span>
+      <h1 data-i18n="scan.title">فحص جواز جديد</h1>
+      <p data-i18n="scan.lead">صوّر صفحة البيانات كاملة، أو اكتب سطري الـ MRZ يدويًا. يعمل الفحص على جهازك بالكامل.</p>
+    </div>
+
+    <nav class="segmented" role="tablist">
+      <button class="tab active" data-tab="image">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span data-i18n="scan.tabImage">صورة الجواز</span>
+      </button>
+      <button class="tab" data-tab="text">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg>
+        <span data-i18n="scan.tabText">كتابة السطرين</span>
+      </button>
+    </nav>
+
+    <section id="tab-image" class="panel active">
+      <div class="drop" id="drop">
+        <span class="big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6M7 12h10M7 16h5"/><rect x="15" y="7" width="4" height="5" rx="1"/></svg></span>
+        <b data-i18n="scan.dropTitle">صوّر صفحة البيانات أو اختر صورة من جهازك</b>
+        <small data-i18n="scan.dropHint">اجعل الصفحة كاملة وواضحة ومستقيمة — يقرأ النظام السطرين السفليين وكل البيانات المطبوعة أعلاهما.</small>
+        <div class="pick">
+          <label class="btn primary">
+            <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span data-i18n="scan.camera">التصوير بالكاميرا</span>
+          </label>
+          <label class="btn ghost">
+            <input type="file" id="file" accept="image/*" hidden>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <span data-i18n="scan.file">اختيار صورة</span>
+          </label>
+        </div>
+      </div>
+      <div id="imgbox" class="imgbox hidden"><img id="preview" alt="صورة الجواز" data-i18n-alt="scan.previewAlt"></div>
+      <div id="ocrstatus" class="status hidden"></div>
+    </section>
+
+    <section id="tab-text" class="panel">
+      <div class="samples" id="samples"></div>
+    </section>
+
+    <section id="editor" class="card">
+      <h2 data-i18n="scan.editor">سطور الـ MRZ</h2>
+      <label class="mrz-label"><span data-i18n="scan.line1">السطر الأول</span> <span class="count" id="c1">0/44</span></label>
+      <input id="l1" class="mrz" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="P<EGYHASSAN<<AHMED<<<<<<<<<<<<<<<<<<<<<<<<<<" data-i18n-placeholder="scan.placeholder1">
+      <label class="mrz-label"><span data-i18n="scan.line2">السطر الثاني</span> <span class="count" id="c2">0/44</span></label>
+      <input id="l2" class="mrz" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="A123456784EGY9001014M3001018<<<<<<<<<<<<02" data-i18n-placeholder="scan.placeholder2">
+      <p class="hint" id="confhint"></p>
+      <button id="go" class="btn primary wide" data-i18n="scan.go">فحص</button>
+      <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> <span data-i18n="scan.privacy">تُقرأ الصورة على جهازك ولا تُرفع ولا تُحفظ.</span></p>
+    </section>
+  </section>
+
+  <!-- ================= النتيجة / التقرير ================= -->
+  <section id="page-result" class="page">
+    <div class="pagehead">
+      <span class="eyebrow" data-i18n="result.eyebrow">النتيجة</span>
+      <h1 data-i18n="result.title">تقرير الفحص</h1>
+    </div>
+    <div id="resultEmpty" class="empty card">
+      <span class="empty-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
+      <h2 data-i18n="result.emptyTitle">لا يوجد تقرير بعد</h2>
+      <p data-i18n="result.emptyText">ابدأ بفحص صورة جواز أو اكتب سطري الـ MRZ، وسيظهر التقرير هنا.</p>
+      <button class="btn primary" data-page="scan" data-i18n="result.emptyCta">بدء فحص</button>
+    </div>
+    <section id="result"></section>
+  </section>
+
+  <!-- ================= الأرشيف ================= -->
+  <section id="page-archive" class="page">
+    <div class="pagehead split">
+      <div>
+        <span class="eyebrow" data-i18n="archive.eyebrow">الأرشيف</span>
+        <h1 data-i18n="archive.title">الجوازات المفحوصة</h1>
+        <p data-i18n="archive.lead">محفوظة على جهازك فقط — بيانات الفحص دون صور.</p>
+      </div>
+      <button class="btn danger-ghost" id="clearArchive">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 15h10l1-15"/></svg>
+        <span data-i18n="archive.clear">مسح الكل</span>
+      </button>
+    </div>
+    <div class="archive-tools">
+      <input id="archiveSearch" type="search" placeholder="ابحث بالاسم أو رقم الجواز…" autocomplete="off" data-i18n-placeholder="archive.search">
+      <span id="archiveCountText" class="muted"></span>
+    </div>
+    <div id="archiveEmpty" class="empty card">
+      <span class="empty-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <h2 data-i18n="archive.emptyTitle">الأرشيف فارغ</h2>
+      <p data-i18n="archive.emptyText">بعد أول فحص، اضغط «حفظ في الأرشيف» وستجد التقرير هنا.</p>
+      <button class="btn primary" data-page="scan" data-i18n="archive.emptyCta">فحص جواز</button>
+    </div>
+    <div id="archiveList" class="archive-list"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span data-i18n="footer.text">RAMZ · رمز — تُقرأ الصورة على جهازك ولا تُحفظ · النتيجة مؤشر اشتباه وليست حكمًا قانونيًا</span>
+</footer>
+
+<script src="engine.js?v=24"></script>
+<script src="ocr.js?v=24"></script>
+<script src="viz.js?v=24"></script>
+<script src="archive.js?v=24"></script>
+<script src="i18n.js?v=24"></script>
+<script src="app.js?v=24"></script>
+</body>
+</html>

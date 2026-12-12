@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>VIZ test</title>
+<style>
+body{font-family:Segoe UI,Tahoma,sans-serif;padding:16px;max-width:1100px;margin:auto}
+button{font:inherit;padding:8px 12px;margin:4px;cursor:pointer}
+#status{background:#eef5ff;padding:8px;border-radius:8px;margin:8px 0;min-height:1.2em}
+pre{background:#111;color:#eee;padding:12px;border-radius:8px;overflow:auto;max-height:600px;direction:ltr;text-align:left}
+img{max-width:100%;border:1px solid #ccc;margin-top:8px}
+</style>
+</head>
+<body>
+<h1>VIZ / MRZ test page</h1>
+<div>
+  <button onclick="runViz('ok')">VIZ على الصورة السليمة</button>
+  <button onclick="runViz('bad')">VIZ على صورة فيها اختلاف</button>
+  <button onclick="runFull('ok')">الخط الكامل: صورة سليمة</button>
+  <button onclick="runFull('bad')">الخط الكامل: صورة مختلفة</button>
+</div>
+<div id="status">جاهز</div>
+<div id="table"></div>
+<pre id="out">—</pre>
+<img id="ok" src="passport-ok.png" alt="ok">
+<img id="bad" src="passport-bad.png" alt="bad">
+
+<script src="../kashef-mrz/engine.js"></script>
+<script src="../kashef-mrz/ocr.js"></script>
+<script src="../kashef-mrz/viz.js"></script>
+<script>
+const L1 = "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<";
+const L2 = "L898902C36UTO7408122F1204159ZE184226B<<<<<10";
+const statusEl = document.getElementById("status");
+const outEl = document.getElementById("out");
+const tableEl = document.getElementById("table");
+const setStatus = (s) => statusEl.textContent = typeof s === "string" ? s : JSON.stringify(s);
+function showTable(viz) {
+  if (!viz) { tableEl.innerHTML = ""; return; }
+  tableEl.innerHTML = "<table border=1 cellpadding=6><tr><th>field</th><th>mrz</th><th>printed</th><th>status</th><th>verified</th></tr>" +
+    viz.comparisons.map(c => `<tr><td>${c.field}</td><td>${c.mrz}</td><td>${c.printed}</td><td><b>${c.status}</b></td><td>${c.verified}</td></tr>`).join("") + "</table>";
+}
+async function runViz(which) {
+  try {
+    setStatus("بدأت…");
+    const img = document.getElementById(which);
+    const report = MRZEngine.check(L1, L2, "text");
+    const viz = await VIZOCR.read(img, report, { onStatus: setStatus });
+    showTable(viz);
+    outEl.textContent = JSON.stringify({ report: report.fields, viz }, null, 2);
+    setStatus("خلص: " + which);
+  } catch (e) { outEl.textContent = e.stack || e.message; setStatus("خطأ: " + e.message); }
+}
+async function runFull(which) {
+  try {
+    setStatus("بقرا الـ MRZ…");
+    const img = document.getElementById(which);
+    const r = await MRZOCR.read(img, { onStatus: setStatus });
+    outEl.textContent = JSON.stringify(r, null, 2);
+    if (!r) { setStatus("الـ MRZ ماتقراش"); return; }
+    const report = MRZEngine.check(r.line1, r.line2, "image", r.lowConf);
+    setStatus("بقرا البيانات المطبوعة…");
+    const viz = await VIZOCR.read(img, report, { box: r.box, onStatus: setStatus });
+    showTable(viz);
+    outEl.textContent = JSON.stringify({ mrz: r, fields: report.fields, viz }, null, 2);
+    setStatus("خلص الخط الكامل");
+  } catch (e) { outEl.textContent = e.stack || e.message; setStatus("خطأ: " + e.message); }
+}
+</script>
+</body>
+</html>
